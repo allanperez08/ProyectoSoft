@@ -2,17 +2,16 @@ FROM node:20-alpine
 
 WORKDIR /app
 
-# Copy package files
+# Instalar dependencias
 COPY package*.json ./
-
-# Install dependencies
 RUN npm install
 
-# Copy all source code
+# Copiar el resto del código
 COPY . .
 
-# Expose port
+# Ejecutar como root (no recomendado pero funciona)
+# No usar USER node
+
 EXPOSE 3000
 
-# Start in development mode
 CMD ["npm", "run", "dev"]
